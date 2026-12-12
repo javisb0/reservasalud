@@ -1,0 +1,9 @@
+== EVIDENCIA E3 · alumno=E059 · repo=javisb0/reservasalud · rama=docs/bitacora-sesion-1 · commit=930e8f6 · hora=2026-12-12T19:19:28Z
+== QUÉ DEMUESTRA: Reserva creada, historial y SMS en Mailpit
+== ORDEN: bash -c curl -s -X POST localhost:8000/citas -H "content-type: application/json" -d "{\"paciente\":\"Paciente Prueba Tres\",\"telefono\":\"600 111 444\",\"especialidad\":\"cardiologia\",\"inicio\":\"2026-12-15T11:00:00\"}"; echo; curl -s localhost:8000/pacientes/600111444/citas; echo; curl -s localhost:8025/api/v1/messages | python3 -m json.tool | grep -E "\"(Address|Snippet)\""
+
+
+
+Expecting value: line 1 column 1 (char 0)
+
+== CÓDIGO DE SALIDA: 1
