@@ -31,7 +31,7 @@ class ReservarCita:
                     f" con {prof.nombre}. Ref. {cita.id}",
                 )
                 return cita
-            raise SinDisponibilidad("No hay profesionales libres")
+        raise SinDisponibilidad("No hay profesionales libres")
 
 class CancelarCita:
     def __init__(self, repo: RepositorioCitas, notificador: Notificador, reloj: Reloj):
