@@ -87,3 +87,7 @@ PARTE H:
 Hecha en docs/adr/0002-arquitectura-como-prueba.md
 
 ## Sesión 4 (Partes I y J)
+PARTE I:
+Hecha en docs/adr/0003-eliminar-python-multipart.md
+
+Están todas las pruebas de lo realizado en la parte I

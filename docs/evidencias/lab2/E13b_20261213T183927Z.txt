@@ -1,0 +1,7 @@
+== EVIDENCIA E13b · alumno=E059 · repo=javisb0/reservasalud · rama=main · commit=de9b7d5 · hora=2026-12-13T18:39:27Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: cuatro checks superados
+== ORDEN: gh pr checks
+
+no pull requests found for branch "main"
+
+== CÓDIGO DE SALIDA: 1
