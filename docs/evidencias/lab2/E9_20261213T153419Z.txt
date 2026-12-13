@@ -1,0 +1,14 @@
+== EVIDENCIA E9 · alumno=E059 · repo=javisb0/reservasalud · rama=refactor/puertos-adaptadores · commit=0b48a89 · hora=2026-12-13T15:34:19Z
+== QUÉ DEMUESTRA: Refactorización por pasos y caracterización en verde sin el servicio
+heredado
+== ORDEN: bash -c git log --oneline main..HEAD; ls src/citas_api/servicio_citas.py 2>&1; pytest -m
+caracterizacion -q
+
+0b48a89 refactor: retirar ServicioCitas tras migrar a puertos y adaptadores
+ls: cannot access 'src/citas_api/servicio_citas.py': No such file or directory
+ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]
+pytest: error: argument -m: expected one argument
+
+bash: line 2: caracterizacion: command not found
+
+== CÓDIGO DE SALIDA: 127

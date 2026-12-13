@@ -1,5 +1,8 @@
-from tests.caracterizacion.conftest import cliente, dia_laborable, solicitud
 import pytest
+
+from tests.caracterizacion.conftest import dia_laborable, solicitud
+
+
 @pytest.mark.parametrize(
     ("cambios", "detalle"),
     [

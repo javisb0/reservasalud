@@ -1,9 +1,12 @@
 import pytest
+
 from .conftest import solicitud
+
+
 @pytest.mark.parametrize(
     ("inicio", "es_valida"),
     [
-        # Clases de equivalencia 
+        # Clases de equivalencia
         ("2026-12-14T07:30:00", False),
         ("2026-12-14T08:30:00", True),
         ("2026-12-14T19:45:00", False),
@@ -13,7 +16,7 @@ from .conftest import solicitud
         ("2026-12-14T07:45:00", False),
         ("2026-12-14T08:00:00", True),
         ("2026-12-14T08:15:00", True),
-        # Valores límite: Último inicio (19:30) 
+        # Valores límite: Último inicio (19:30)
         ("2026-12-14T19:15:00", True),
         ("2026-12-14T19:30:00", True),
         ("2026-12-14T19:45:00", False),

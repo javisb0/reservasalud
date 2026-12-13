@@ -1,0 +1,18 @@
+== EVIDENCIA E10a · alumno=E059 · repo=javisb0/reservasalud · rama=refactor/puertos-adaptadores · commit=0b48a89 · hora=2026-12-13T16:34:57Z
+== QUÉ DEMUESTRA: Medición: cinco ejecuciones de cada suite
+== ORDEN: bash scripts/medir_suites.sh
+
+25 passed, 16 deselected in 2.10s
+25 passed, 16 deselected in 1.71s
+25 passed, 16 deselected in 1.61s
+25 passed, 16 deselected in 1.64s
+25 passed, 16 deselected in 1.57s
+16 passed, 25 deselected in 0.35s
+16 passed, 25 deselected in 0.37s
+16 passed, 25 deselected in 0.33s
+16 passed, 25 deselected in 0.38s
+16 passed, 25 deselected in 0.36s
+car 25 pruebas · media 1.405 s · 56.2 ms/prueba
+uni 16 pruebas · media 0.048 s · 3.0 ms/prueba
+
+== CÓDIGO DE SALIDA: 0

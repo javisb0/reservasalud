@@ -1,0 +1,34 @@
+== EVIDENCIA E10b · alumno=E059 · repo=javisb0/reservasalud · rama=refactor/puertos-adaptadores · commit=0b48a89 · hora=2026-12-13T16:35:56Z
+== QUÉ DEMUESTRA: Pruebas unitarias en verde con Docker parado
+== ORDEN: bash -c docker ps --format "{{.Names}}"; pytest -m "not caracterizacion" -v
+
+oralab-26ai
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/javier/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/javier/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 41 items / 25 deselected / 16 selected
+
+tests/unit/test_api.py::test_cancelar_cita_inexistente PASSED            [  6%]
+tests/unit/test_api.py::test_especialidad_desconocida PASSED             [ 12%]
+tests/unit/test_api.py::test_sin_profesionales_libres PASSED             [ 18%]
+tests/unit/test_api.py::test_reservar_y_consultar_historial PASSED       [ 25%]
+tests/unit/test_casos_de_uso.py::test_reserva_asigna_primer_profesional_libre_y_notifica PASSED [ 31%]
+tests/unit/test_casos_de_uso.py::test_segunda_reserva_a_la_misma_hora_va_al_siguiente PASSED [ 37%]
+tests/unit/test_casos_de_uso.py::test_sin_profesionales_libres PASSED    [ 43%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida PASSED         [ 50%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita PASSED               [ 56%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_pasada PASSED        [ 62%]
+tests/unit/test_casos_de_uso.py::test_cancelar_con_antelacion PASSED     [ 68%]
+tests/unit/test_casos_de_uso.py::test_cancelar_dos_veces PASSED          [ 75%]
+tests/unit/test_casos_de_uso.py::test_regla_de_24_horas[BVA_24h_1min_se_permite] PASSED [ 81%]
+tests/unit/test_casos_de_uso.py::test_regla_de_24_horas[BVA_exactamente_24h_se_permite] PASSED [ 87%]
+tests/unit/test_casos_de_uso.py::test_regla_de_24_horas[BVA_23h_59min_se_rechaza] PASSED [ 93%]
+tests/unit/test_casos_de_uso.py::test_historial PASSED                   [100%]
+
+====================== 16 passed, 25 deselected in 0.41s =======================
+
+== CÓDIGO DE SALIDA: 0

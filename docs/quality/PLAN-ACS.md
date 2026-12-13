@@ -18,6 +18,13 @@ Tamaño y duplicación: 431 líneas de código con 0.0 % de duplicación.
 Mantenibilidad (SonarCloud): Calificación A, 35 issues de mantenibilidad, deuda técnica de 1h 29min.
 Seguridad (SonarCloud): 7 Security issues y 0 Security Hotspots.
 
+| ID | Característica · subcaracterística | Requisito medible | Cómo se mide (evidencia) |
+|---|---|---|---|
+| RC-1 | Seguridad · Confidencialidad | 0 vulnerabilidades altas o críticas abiertas más allá del plazo de ##8 | Semgrep y Trivy en G1, SonarQube Cloud en G2 |
+| RC-2 | Mantenibilidad · Modularidad | 0 contratos de arquitectura rotos en main | import-linter en G0 y G1 |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Las reglas de negocio se prueban sin Docker, base de datos ni red, con ≤ 10 ms de media por prueba unitaria | pytest -m "not caracterizacion" sin make servicios, scripts/medir_suites.sh |
+| RC-4 | Mantenibilidad · Capacidad para ser probado | La regla de cancelación de 24 h, reloj inyectado y pruebas de valor límite (24 h 1 min, 24 h, 23 h 59 min) | tests/unit/test_casos_de_uso.py::test_regla_de_24_horas |
+
 ## 2. Marco normativo  ·  Lab 2
 Pruebas: Prohibido usar datos de bases de datos reales de pacientes, todos los entornos de desarrollo emplean datos anónimos.
 Registros: Los logs de citas-api no deben registrar datos clínicos, diagnósticos ni identificadores personales innecesarios.
