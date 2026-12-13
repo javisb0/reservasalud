@@ -1,0 +1,9 @@
+== EVIDENCIA E7b · alumno=E059 · repo=javisb0/reservasalud · rama=fix/inyeccion-historial · commit=8acffd9 · hora=2026-12-13T02:25:30Z
+== QUÉ DEMUESTRA: Prueba de inyección SQL en verde tras la consulta parametrizada
+== ORDEN: pytest -m
+
+ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]
+pytest: error: argument -m: expected one argument
+
+
+== CÓDIGO DE SALIDA: 4
