@@ -61,6 +61,8 @@ Lo demás de la parte E hecho en tests/caracterizacion/test_horario.py, tests/ca
 En la evidencia se ve como la suite de caracterización está entera en verde.
 
 PARTE F:
+Esta todo en docs/revision-estructural.md
+Prueba del dialogo con la ia en docs/evidencias/lab2/E8_revision-ia.md
 
 
 ## Sesión 3 (Partes G y H)
