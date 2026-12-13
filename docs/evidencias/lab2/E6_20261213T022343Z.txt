@@ -1,0 +1,47 @@
+== EVIDENCIA E6 · alumno=E059 · repo=javisb0/reservasalud · rama=fix/inyeccion-historial · commit=8acffd9 · hora=2026-12-13T02:23:43Z
+== QUÉ DEMUESTRA: Suite de caracterización completa en verde
+== ORDEN: pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/javier/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/javier/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 14 items / 1 error
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/caracterizacion/test_horario.py ____________
+.venv/lib/python3.14/site-packages/_pytest/python.py:528: in importtestmodule
+    mod = import_path(
+.venv/lib/python3.14/site-packages/_pytest/pathlib.py:640: in import_path
+    importlib.import_module(module_name)
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:176: in exec_module
+    source_hash, co = _rewrite_test(fn, self.config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:339: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/ast.py:46: in parse
+    return compile(source, filename, mode, flags,
+E     File "/home/javier/reservasalud/tests/caracterizacion/test_horario.py", line 34
+E       )
+E   SyntaxError: invalid syntax
+=========================== short test summary info ============================
+ERROR tests/caracterizacion/test_horario.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.26s ===============================
+
+== CÓDIGO DE SALIDA: 2
