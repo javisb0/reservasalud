@@ -30,3 +30,17 @@ def test_cardiologia_dura_45_minutos(cliente):
     assert r.status_code == 201
     assert r.json()["fin"] == inicio.replace(minute=45).isoformat()
     assert r.json()["profesional"] == "Dra. Lucía Ferrer"
+
+
+def test_segunda_reserva(cliente):
+    inicio = dia_laborable(hora=10).isoformat()
+
+    r1 = cliente.post("/citas", json=solicitud(especialidad="dermatologia", inicio=inicio))
+    r2 = cliente.post(
+        "/citas",
+        json=solicitud(especialidad="dermatologia", inicio=inicio, telefono="600111333"),
+    )
+
+    assert (r1.status_code, r2.status_code) == (201, 201)
+    assert r1.json()["profesional"] == "Dr. Pablo Santos"
+    assert r2.json()["profesional"] == "Dra. Elena Vidal"

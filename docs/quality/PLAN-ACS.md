@@ -66,14 +66,14 @@ Media / Baja: planificación ordinaria
 
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
 
-Métrica					Herramienta	Línea Base (Parte C)	Objetivo	Versión v1.0.0 (Parte J)
-Líneas de código (LoC)			SonarCloud	431			Informativa	(Rellenar en Parte J)
-Complejidad ciclomática máx. V(G)	Ruff (C901)	13 (reservar)		≤ 10		(Rellenar en Parte J)
-Errores de linter (ruff check)		Ruff		1 (B904)		0		(Rellenar en Parte J)
-Maintainability Rating / Issues		SonarCloud	A / 35 issues		A / ≤ 10 issues	(Rellenar en Parte J)
-Deuda Técnica / Ratio			SonarCloud	1h 29min (0.7%)		≤ 30min (< 1%)	(Rellenar en Parte J)
-Security Issues / Hotspots		SonarCloud	7 / 0			0 / 0		(Rellenar en Parte J)
-Duplicación de código (%)		SonarCloud	0.0%			< 3.0%		(Rellenar en Parte J)
+Métrica					Herramienta	Línea Base 		Objetivo	Versión v1.0.0
+Líneas de código (LoC)			SonarCloud	431			Informativa	405
+Complejidad ciclomática máx. V(G)	Ruff 		13 (reservar)		≤ 10		8 (validad_solicitud)
+Errores de linter (ruff check)		Ruff		1 (B904)		0		0
+Maintainability Rating / Issues		SonarCloud	A / 35 issues		A / ≤ 10 	A / 0 issues
+Deuda Técnica / Ratio			SonarCloud	1h 29min (0.7%)		≤ 30min (< 1%)	0 (0.0%)
+Security Issues / Hotspots		SonarCloud	7 / 0			0 / 0		0 / 0
+Duplicación de código (%)		SonarCloud	0.0%			< 3.0%		0.0%
 
 ## 13. Riesgos  ·  Lab 2
 Riesgo = Bus factor = 1: El conocimiento técnico del código o del entorno recae en un único integrante; si falta o se bloquea, se paraliza el desarrollo. Probabilidad media e impacto alto
