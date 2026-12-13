@@ -96,8 +96,9 @@ class RepositorioCitasSQL:
             filas = conn.execute(
                 text(
                     "SELECT id, profesional_id, paciente, telefono, especialidad, inicio, fin,"
-                    f" estado FROM citas WHERE telefono = '{telefono}' ORDER BY inicio"
+                    " estado FROM citas WHERE telefono = :t ORDER BY inicio"
                 ),
+                {"t": telefono},
             ).all()
             resultado = []
             for f in filas:
