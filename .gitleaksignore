@@ -1,0 +1,2 @@
+# sonar.projectKey es un identificador público de proyecto, no un secreto (SONAR_TOKEN va en GitHub Secrets)
+sonar-project.properties:generic-api-key:3

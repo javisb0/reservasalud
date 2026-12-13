@@ -2,9 +2,9 @@ from datetime import datetime
 
 import pytest
 from fastapi.testclient import TestClient
+from tests.unit.dobles import NotificadorEspia, RelojFijo, RepositorioEnMemoria
 
 from citas_api.api.app import Dependencias, crear_app
-from tests.unit.dobles import NotificadorEspia, RelojFijo, RepositorioEnMemoria
 
 AHORA = datetime(2026, 11, 23, 9, 0)  # lunes
 

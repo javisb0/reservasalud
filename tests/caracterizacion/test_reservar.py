@@ -10,15 +10,15 @@ from tests.caracterizacion.conftest import dia_laborable, solicitud
         ({"especialidad": "oftalmologia"}, "Especialidad desconocida"),
         ({"especialidad": "neurologia"}, "Especialidad desconocida"),
         ({"especialidad": "pediatria"}, "Especialidad desconocida"),
-        ({"especialidad": "psiquiatria"}, "Especialidad desconocida")
+        ({"especialidad": "psiquiatria"}, "Especialidad desconocida"),
     ],
 )
-
 def test_datos_no_validos_devuelven_422_sin_sms(cliente, buzon_sms, cambios, detalle):
     r = cliente.post("/citas", json=solicitud(**cambios))
     assert r.status_code == 422
     assert r.json() == {"detail": detalle}
     assert buzon_sms.mensajes() == []
+
 
 def test_cardiologia_dura_45_minutos(cliente):
     inicio = dia_laborable(hora=9)
