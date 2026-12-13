@@ -1,7 +1,7 @@
 # ADR-0001: Adoptar arquitectura hexagonal
 
 - **Estado:** aceptada
-- **Fecha:** 2026-12-12
+- **Fecha:** 12/12/2026
 - **Decisores:** Autor (Javier Sarabia Bernal)
 
 ## Contexto
