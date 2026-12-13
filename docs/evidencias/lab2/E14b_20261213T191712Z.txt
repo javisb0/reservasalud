@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E059 · repo=javisb0/reservasalud · rama=test/pruebabloqueo · commit=767eb3c · hora=2026-12-13T19:17:12Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+X Pull request javisb0/reservasalud#16 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1

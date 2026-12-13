@@ -90,6 +90,4 @@ Hecha en docs/adr/0002-arquitectura-como-prueba.md
 PARTE I:
 Hecha en docs/adr/0003-eliminar-python-multipart.md
 
-Estan todas las pruebas de lo realizado en la parte I
-
-hola buenas tardes
+Están todas las pruebas de lo realizado en la parte I

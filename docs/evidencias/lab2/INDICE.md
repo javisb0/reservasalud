@@ -25,3 +25,11 @@ heredado | [E9_20261213T153419Z.txt](E9_20261213T153419Z.txt) | `0b48a89` |  |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261213T181108Z.txt](E13a_20261213T181108Z.txt) | `de3cb0b` |  |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261213T181129Z.txt](E13a_20261213T181129Z.txt) | `de3cb0b` |  |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261213T181455Z.txt](E13a_20261213T181455Z.txt) | `de3cb0b` |  |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261213T183927Z.txt](E13b_20261213T183927Z.txt) | `de9b7d5` |  |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261213T185538Z.txt](E12a_20261213T185538Z.txt) | `de9b7d5` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261213T185733Z.txt](E12b_20261213T185733Z.txt) | `de9b7d5` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261213T185841Z.txt](E12b_20261213T185841Z.txt) | `de9b7d5` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261213T190057Z.txt](E12b_20261213T190057Z.txt) | `de9b7d5` |  |
+| E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261213T191201Z.txt](E14a_20261213T191201Z.txt) | `e93ab06` |  |
+| E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261213T191712Z.txt](E14b_20261213T191712Z.txt) | `767eb3c` |  |
+| E14c | G3: estado del PR sin aprobación | [E14c_20261213T191713Z.txt](E14c_20261213T191713Z.txt) | `767eb3c` |  |

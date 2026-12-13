@@ -1,0 +1,52 @@
+== EVIDENCIA E14a · alumno=E059 · repo=javisb0/reservasalud · rama=test/pruebabloqueo · commit=e93ab06 · hora=2026-12-13T19:12:01Z
+== QUÉ DEMUESTRA: G1: Semgrep bloquea SQL construido con cadenas
+== ORDEN: bash -c gh run view 49151653966
+--log-failed | grep sql-construida-con-cadenas; gh pr checks
+
+
+X test/pruebabloqueo Calidad javisb0/reservasalud#15 · 49151653966
+Triggered via pull_request less than a minute ago
+
+JOBS
+X G1 · Build, estilo, arquitectura y pruebas in 41s (ID 151199674150)
+  ✓ Set up job
+  ✓ Initialize containers
+  ✓ Descargar el código
+  ✓ Preparar Python 3.12
+  ✓ Instalar dependencias y el proyecto
+  ✓ Estilo (Ruff)
+  ✓ Arquitectura (import-linter)
+  X Pruebas con cobertura
+  - Guardar el informe de cobertura para G2
+  - Post Preparar Python 3.12
+  ✓ Post Descargar el código
+  ✓ Stop containers
+  ✓ Complete job
+X G1 · SAST (Semgrep) in 27s (ID 151199674270)
+  ✓ Set up job
+  ✓ Initialize containers
+  ✓ Descargar el código
+  X Analizar con las reglas de Python y las propias del proyecto
+  ✓ Post Descargar el código
+  ✓ Stop containers
+  ✓ Complete job
+✓ G1 · SCA (Trivy) in 14s (ID 151199674361)
+- G2 · SonarQube Cloud (Sonar way) in 0s (ID 151199923317)
+
+ANNOTATIONS
+X Process completed with exit code 1.
+G1 · Build, estilo, arquitectura y pruebas: .github#98
+
+X Process completed with exit code 1.
+G1 · SAST (Semgrep): .github#55
+
+
+To see what failed, try: gh run view 49151653966 --log-failed
+View this run on GitHub: https://github.com/javisb0/reservasalud/actions/runs/49151653966
+bash: line 2: --log-failed: command not found
+G1 · Build, estilo, arquitectura y pruebas	fail	41s	https://github.com/javisb0/reservasalud/actions/runs/49151653966/job/151199674150	
+G1 · SAST (Semgrep)	fail	27s	https://github.com/javisb0/reservasalud/actions/runs/49151653966/job/151199674270	
+G2 · SonarQube Cloud (Sonar way)	skipping	0	https://github.com/javisb0/reservasalud/actions/runs/49151653966/job/151199923317	
+G1 · SCA (Trivy)	pass	14s	https://github.com/javisb0/reservasalud/actions/runs/49151653966/job/151199674361	
+
+== CÓDIGO DE SALIDA: 1
