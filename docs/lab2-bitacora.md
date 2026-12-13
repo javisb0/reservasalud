@@ -9,7 +9,7 @@ PARTE C
 Medida (dónde está) 					✎ Valor 			✎ Qué os dice
 Lines of Code (Overview)				431				431 Lines of code
 Maintainability rating y número de issues		A y 35				Maintainability rating A, Issues 35
-Overall code(Overview)						
+Overall code(Overview)
 Technical Debt (Measures → Maintainability)		1h 29				Technical debt 1h 29
 Technical Debt Ratio (Measures →			0.7%				Debt radio 0.7%
 Maintainability)
@@ -42,8 +42,8 @@ docs/adr/0001-arquitectura-hexagonal.md
 PARTE E:
 
 Clase de equivalencia de la hora de		✎ ¿Válida o no válida? 		✎ Representante elegido
-inicio		
-			
+inicio
+
 Antes de la apertura				No válida			2026-12-14 07:30:00
 Dentro del horario, en múltiplos de 15		Válida				2026-12-14 08:30:00
 minutos

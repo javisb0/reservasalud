@@ -2,6 +2,7 @@
 Un Protocol de Python es un contrato estructural: cualquier clase con estos métodos
 lo cumple, sin heredar de nada (tipado «pato» comprobable por herramientas).
 """
+
 from datetime import datetime
 from typing import Protocol
 
@@ -21,8 +22,10 @@ class RepositorioCitas(Protocol):
 
     def historial(self, telefono: str) -> list[Cita]: ...
 
+
 class Notificador(Protocol):
     def enviar(self, telefono: str, asunto: str, texto: str) -> None: ...
+
 
 class Reloj(Protocol):
     def ahora(self) -> datetime: ...

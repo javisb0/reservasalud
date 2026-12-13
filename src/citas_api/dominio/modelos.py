@@ -11,11 +11,14 @@ ULTIMO_INICIO = time(19, 30)
 PASO_MINUTOS = 15
 ANTELACION_CANCELAR = timedelta(hours=24)
 
+
 @dataclass(frozen=True)
 class Profesional:
     id: int
     nombre: str
     especialidad: str
+
+
 @dataclass(frozen=True)
 class Cita:
     id: int | None
@@ -26,14 +29,18 @@ class Cita:
     inicio: datetime
     fin: datetime
     estado: str = "activa"
+
+
 def cancelada(self) -> "Cita":
     return replace(self, estado="cancelada")
+
 
 def normalizar_telefono(telefono: str) -> str:
     tel = telefono.replace(" ", "")
     if not tel.lstrip("+").isdigit() or len(tel.lstrip("+")) < 9:
         raise DatosNoValidos("Teléfono no válido")
     return tel
+
 
 def validar_solicitud(
     paciente: str, telefono: str, especialidad: str, inicio_texto: str, ahora: datetime
@@ -59,6 +66,7 @@ def validar_solicitud(
     if inicio.time() < APERTURA or inicio.time() > ULTIMO_INICIO:
         raise DatosNoValidos("Fuera del horario de consulta")
     return tel, inicio, inicio + timedelta(minutes=DURACIONES[especialidad])
+
 
 def comprobar_cancelable(cita: Cita, ahora: datetime) -> None:
     if cita.estado != "activa":

@@ -1,35 +1,33 @@
 """Adaptador de persistencia con SQLAlchemy Core sobre PostgreSQL."""
 
-
-from dataclasses import replace
-
 from sqlalchemy import Engine, text
 
 from citas_api.dominio.modelos import Cita, Profesional
 
 PROFESIONALES = [
-("Dra. Lucía Ferrer", "cardiologia"),
-("Dr. Andrés Molina", "cardiologia"),
-("Dra. Carmen Ibáñez", "cardiologia"),
-("Dr. Pablo Santos", "dermatologia"),
-("Dra. Elena Vidal", "dermatologia"),
-("Dr. Javier Ortega", "medicina_general"),
-("Dra. Nuria Campos", "medicina_general"),
-("Dr. Sergio Prieto", "medicina_general"),
+    ("Dra. Lucía Ferrer", "cardiologia"),
+    ("Dr. Andrés Molina", "cardiologia"),
+    ("Dra. Carmen Ibáñez", "cardiologia"),
+    ("Dr. Pablo Santos", "dermatologia"),
+    ("Dra. Elena Vidal", "dermatologia"),
+    ("Dr. Javier Ortega", "medicina_general"),
+    ("Dra. Nuria Campos", "medicina_general"),
+    ("Dr. Sergio Prieto", "medicina_general"),
 ]
 
 # Consultas como literales fijos: los valores externos viajan siempre como parámetros (:v).
 _CITAS_ACTIVAS_DE = text(
-"SELECT c.id, c.paciente, c.telefono, c.especialidad, c.inicio, c.fin, c.estado,"
-" p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
-" FROM citas c JOIN profesionales p ON p.id = c.profesional_id"
-" WHERE c.profesional_id = :v AND c.estado = 'activa' ORDER BY c.inicio, c.id"
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad, c.inicio, c.fin, c.estado,"
+    " p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
+    " FROM citas c JOIN profesionales p ON p.id = c.profesional_id"
+    " WHERE c.profesional_id = :v AND c.estado = 'activa' ORDER BY c.inicio, c.id"
 )
 _CITA_POR_ID = text(
-"SELECT c.id, c.paciente, c.telefono, c.especialidad, c.inicio, c.fin, c.estado,"
-" p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
-" FROM citas c JOIN profesionales p ON p.id = c.profesional_id WHERE c.id = :v"
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad, c.inicio, c.fin, c.estado,"
+    " p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
+    " FROM citas c JOIN profesionales p ON p.id = c.profesional_id WHERE c.id = :v"
 )
+
 
 def _cita_desde_fila(f) -> Cita:
     # Mapea una fila de _CITA_POR_ID / _CITAS_ACTIVAS_DE (con el JOIN a profesionales).
@@ -44,9 +42,11 @@ def _cita_desde_fila(f) -> Cita:
         f.estado,
     )
 
+
 class RepositorioCitasSQL:
     def __init__(self, engine: Engine):
         self._engine = engine
+
     # (…)
     def profesionales_de(self, especialidad: str) -> list[Profesional]:
         with self._engine.connect() as conn:
@@ -58,6 +58,7 @@ class RepositorioCitasSQL:
                 {"e": especialidad},
             ).all()
         return [Profesional(f.id, f.nombre, f.especialidad) for f in filas]
+
     # (…)
     def guardar(self, cita: Cita) -> Cita:
         with self._engine.begin() as conn:
@@ -76,12 +77,21 @@ class RepositorioCitasSQL:
                     "s": cita.estado,
                 },
             ).scalar_one()
-        return replace(cita, id=nuevo_id)
+        return Cita(
+            nuevo_id,
+            cita.profesional,
+            cita.paciente,
+            cita.telefono,
+            cita.especialidad,
+            cita.inicio,
+            cita.fin,
+            cita.estado,
+        )
 
     # (…)
     def historial(self, telefono: str) -> list[Cita]:
-    # Consulta parametrizada: el teléfono viaja como dato (:t), nunca como parte del SQL.
-    # Se conserva la forma de la versión heredada: una consulta por cita para el profesional.
+        # Consulta parametrizada: el teléfono viaja como dato (:t), nunca como parte del SQL.
+        # Se conserva la forma de la versión heredada: una consulta por cita para el profesional.
         with self._engine.connect() as conn:
             filas = conn.execute(
                 text(
@@ -116,9 +126,9 @@ class RepositorioCitasSQL:
                 text(
                     "CREATE TABLE IF NOT EXISTS profesionales ("
                     " id SERIAL PRIMARY KEY, nombre TEXT NOT NULL,"
-                        " especialidad TEXT NOT NULL)"
-                    )
+                    " especialidad TEXT NOT NULL)"
                 )
+            )
 
             conn.execute(
                 text(
@@ -162,9 +172,8 @@ class RepositorioCitasSQL:
                     "id": cita.id,
                 },
             )
+
     def citas_activas_de(self, profesional_id: int) -> list[Cita]:
         with self._engine.connect() as conn:
             filas = conn.execute(_CITAS_ACTIVAS_DE, {"v": profesional_id}).all()
         return [_cita_desde_fila(f) for f in filas]
-
-

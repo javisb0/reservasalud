@@ -65,7 +65,7 @@ Media / Baja: planificación ordinaria
 ## 11. Fiabilidad y resiliencia  ·  Lab 5
 
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
-	
+
 Métrica					Herramienta	Línea Base (Parte C)	Objetivo	Versión v1.0.0 (Parte J)
 Líneas de código (LoC)			SonarCloud	431			Informativa	(Rellenar en Parte J)
 Complejidad ciclomática máx. V(G)	Ruff (C901)	13 (reservar)		≤ 10		(Rellenar en Parte J)
