@@ -66,5 +66,24 @@ Prueba del dialogo con la ia en docs/evidencias/lab2/E8_revision-ia.md
 
 
 ## Sesión 3 (Partes G y H)
+Parte G, en las evidencias se ve como todas las pruebas están en verde.
+Cálculo:
+car 25 pruebas, media 1.448, 57.9 ms/prueba
+uni 16 pruebas, media 0.051, 3.2 ms/prueba
+
+Cuando citas-api tenga 400 pruebas, ¿cuánto tardará la suite si todas fueran como las de
+caracterización y cuánto si el 90 % fueran unitarias?
+N = 400 pruebas, f = 0.9, tc = 57.9 ms, tu = 3.2 ms
+
+Ttodas = 400 * 57.9 = 23160 ms, 23.16 segundos
+
+Tpiramide = 0.9 * 400 * 3.2 + (1 - 0.9) * 400 * 57.9 = 3468 ms,  3.468 segundos
+
+Cociente: 23160 / 3468 = 6.678, El cociente esta entre 1 y tc/tu = 57.9 / 3.2 = 18.09
+
+Con la pirámide la suite tardaría 3.468 segundos en vez de 23.16 segundos, la suite unitaria cumple el requisito RC-3 de capacidad para ser probado, porque establecí un límite de mayor o igual a 10 ms
+
+PARTE H:
+Hecha en docs/adr/0002-arquitectura-como-prueba.md
 
 ## Sesión 4 (Partes I y J)

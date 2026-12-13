@@ -20,3 +20,5 @@ heredado | [E9_20261213T153419Z.txt](E9_20261213T153419Z.txt) | `0b48a89` |  |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261213T153453Z.txt](E9_20261213T153453Z.txt) | `0b48a89` |  |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261213T163457Z.txt](E10a_20261213T163457Z.txt) | `0b48a89` |  |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261213T163556Z.txt](E10b_20261213T163556Z.txt) | `0b48a89` |  |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261213T165557Z.txt](E11a_20261213T165557Z.txt) | `6d53fb2` |  |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261213T165653Z.txt](E11b_20261213T165653Z.txt) | `6d53fb2` |  |
