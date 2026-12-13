@@ -1,9 +1,10 @@
 from .conftest import dia_laborable, solicitud
 
+
 def _proximo_domingo(hora: int = 10, minuto: int = 0) -> str:
     #Devuelve el próximo domingo futuro a la hora indicada
     d = dia_laborable(dias_vista=7, hora=hora, minuto=minuto)
-    while d.weekday() != 6: 
+    while d.weekday() != 6:
         from datetime import timedelta
         d += timedelta(days=1)
     return d.isoformat()
