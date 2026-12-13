@@ -1,6 +1,6 @@
 ✎ Smell o	✎ Dónde (línea)		✎ Severidad	✎ Comentario con Conventional Comments
-principio 
- 
+principio
+
 SRP 		ServicioCitas 		Alta 		issue (blocking): la clase valida, persiste, decide la asignación,envía SMS y devuelve errores HTTP. Cinco motivos para 							cambiar en una sola clase. Propongo separar dominio, casos de uso y adaptadores (ADR-0001)
 OCP		Reservar(88-91)		Media		issue (non-blocking): la duración se codifica con un if/else sobre el nombre de la especialidad, aunque DURACIONES ya la 							contiene. Añadir "pediatría" obliga a editar reservar y el else asigna 30 min por   defecto sin avisar.
 DIP		__init__ (30-38)	Alta		issue (blocking): la lógica de alto nivel crea directamente create_engine, smtplib.SMTP y lee os.environ, así que 								depende de detalles concretos. No se puede testear sin Postgres ni SMTP reales

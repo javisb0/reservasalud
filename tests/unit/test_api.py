@@ -2,9 +2,9 @@ from datetime import datetime
 
 import pytest
 from fastapi.testclient import TestClient
-
-from citas_api.api.app import Dependencias, crear_app
 from tests.unit.dobles import NotificadorEspia, RelojFijo, RepositorioEnMemoria
+
+from citas_api.api.app import Dependencias, crear_app, dependencias_de_produccion
 
 AHORA = datetime(2026, 11, 23, 9, 0)  # lunes
 
@@ -61,3 +61,10 @@ def test_reservar_y_consultar_historial(cliente):
 
     assert historial.status_code == 200
     assert [c["estado"] for c in historial.json()] == ["activa"]
+
+
+def test_sin_database_url_el_arranque_falla_con_mensaje_claro(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        dependencias_de_produccion()

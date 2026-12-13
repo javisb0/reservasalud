@@ -33,6 +33,7 @@ class ReservarCita:
                 return cita
         raise SinDisponibilidad("No hay profesionales libres")
 
+
 class CancelarCita:
     def __init__(self, repo: RepositorioCitas, notificador: Notificador, reloj: Reloj):
         self._repo = repo
@@ -60,4 +61,3 @@ class ConsultarHistorial:
 
     def __call__(self, telefono: str) -> list[Cita]:
         return self._repo.historial(telefono.replace(" ", ""))
-
